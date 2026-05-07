@@ -1,0 +1,6 @@
+# Ignoruj wirtualne środowisko
+.venv/
+
+# Ignoruj pliki konfiguracyjne PyCharm / IntelliJ
+.idea/
+*.iml
