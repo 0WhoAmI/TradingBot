@@ -71,7 +71,8 @@ class TradingEngine:
                 current_time = time.time()
                 if current_time - last_summary_time >= SUMMARY_INTERVAL:
                     uptime_str = str(datetime.now() - start_time).split('.')[0]
-                    current_portfolio_value = self.usdt_balance + (self.btc_balance * current_price)
+                    crypto_value = self.btc_balance * current_price
+                    current_portfolio_value = self.usdt_balance + crypto_value
                     pnl = current_portfolio_value - self.initial_usdt
                     pnl_percent = (pnl / self.initial_usdt) * 100
                     pnl_symbol = "📈 ZYSK" if pnl >= 0 else "📉 STRATA"
@@ -79,8 +80,13 @@ class TradingEngine:
                     print(f"\n{'=' * 45}")
                     print(f"📊 RAPORT: {self.name}")
                     print(f"⏱️ Czas: {uptime_str} | 🔄 Transakcje: {self.trades_count}")
-                    print(f"💵 Start: {self.initial_usdt:.2f} | 💼 Wycena: {current_portfolio_value:.2f} USDT")
-                    print(f"{pnl_symbol}: {pnl:.2f} USDT ({pnl_percent:.2f}%)")
+                    print("-" * 45)
+                    print(f"💵 Gotówka (USDT): {self.usdt_balance:.4f}")
+                    print(f"🪙 Posiadane BTC:  {self.btc_balance:.6f} (~{crypto_value:.2f} USDT)")
+                    print("-" * 45)
+                    print(f"💰 Wycena łączna:  {current_portfolio_value:.2f} USDT")
+                    print(f"🚀 Start:          {self.initial_usdt:.2f} USDT")
+                    print(f"{pnl_symbol}: {pnl:.4f} USDT ({pnl_percent:.4f}%)")
                     print(f"{'=' * 45}\n")
 
                     last_summary_time = current_time
